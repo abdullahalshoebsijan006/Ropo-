@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার অনলাইন শপ</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f7f6; color: #333; padding: 20px; }
+        header { text-align: center; padding: 30px 10px; background: linear-gradient(135deg, #11998e, #38ef7d); color: white; border-radius: 10px; margin-bottom: 30px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        .product-img { width: 100%; height: 200px; background-color: #ddd; background-size: cover; background-position: center; }
+        .product-info { padding: 15px; }
+        .product-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .product-price { color: #e91e63; font-size: 18px; font-weight: bold; margin-bottom: 15px; }
+        .order-btn { display: block; width: 100%; text-align: center; background-color: #ff4757; color: white; border: none; padding: 10px; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+        .checkout-section { background: white; padding: 25px; border-radius: 10px; display: none; margin-top: 20px; border-top: 4px solid #11998e; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        .payment-info { background: #fff5f5; padding: 15px; border-left: 4px solid #ff4757; margin-bottom: 20px; }
+        .submit-btn { width: 100%; background-color: #25D366; color: white; border: none; padding: 12px; font-size: 18px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+        footer { text-align: center; margin-top: 20px; color: #666; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>আমার অনলাইন বাজার</h1>
+        <p>নির্ভরযোগ্য ও খাঁটি পণ্যের অনলাইন শপ</p>
+    </header>
+
+    <div class="product-grid">
+        <!-- প্রোডাক্ট ১ -->
+        <div class="product-card">
+            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500');"></div>
+            <div class="product-info">
+                <div class="product-title">স্মার্ট ওয়াচ (Premium)</div>
+                <div class="product-price">৳ ১,৯৯৯</div>
+                <button class="order-btn" onclick="openCheckout('স্মার্ট ওয়াচ (Premium)', '৳ ১,৯৯৯')">অর্ডার করুন</button>
+            </div>
+        </div>
+
+        <!-- প্রোডাক্ট ২ -->
+        <div class="product-card">
+            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500');"></div>
+            <div class="product-info">
+                <div class="product-title">ওয়্যারলেস হেডফোন</div>
+                <div class="product-price">৳ ২,৪৯৯</div>
+                <button class="order-btn" onclick="openCheckout('ওয়্যারলেস হেডফোন', '৳ ২,৪৯৯')">অর্ডার করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="checkout-section" id="checkout-form">
+        <h2>অর্ডার কনফার্ম করুন</h2>
+        <p>আপনি নির্বাচন করেছেন: <strong id="selected-product" style="color: #ff4757;"></strong> (মূল্য: <strong id="selected-price"></strong>)</p>
+        
+        <div class="payment-info">
+            <p><strong>বিকাশ / নগদ (পার্সোনাল):</strong> ০১৭XXXXXXXX (আপনার নাম্বার দিন)</p>
+            <p>টাকা পাঠানোর পর নিচের ফর্মে আপনার নাম, ঠিকানা লিখে সাবমিট করুন।</p>
+        </div>
+
+        <form onsubmit="sendToWhatsApp(event)">
+            <div class="form-group"><label>আপনার নাম *</label><input type="text" id="cust-name" required></div>
+            <div class="form-group"><label>মোবাইল নাম্বার *</label><input type="tel" id="cust-phone" required></div>
+            <div class="form-group"><label>পূর্ণ ঠিকানা *</label><textarea id="cust-address" rows="3" required></textarea></div>
+            <div class="form-group"><label>কোন মাধ্যমে টাকা পাঠিয়েছেন?</label><input type="text" id="pay-method" placeholder="বিকাশ নাকি নগদ?"></div>
+            <div class="form-group"><label>ট্রানজেকশন আইডি / লাস্ট ৪ ডিজিট</label><input type="text" id="cust-txid"></div>
+            <button type="submit" class="submit-btn">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
+        </form>
+    </div>
+    <footer><p>© ২০২৬ আমার অনলাইন বাজার।</p></footer>
+</div>
+
+<script>
+    let currentProduct = ''; let currentPrice = '';
+    const WHATSAPP_NUMBER = '8801700000000'; // এখানে আপনার হোয়াটসঅ্যাপ নাম্বার দিন
+
+    function openCheckout(productName, price) {
+        currentProduct = productName; currentPrice = price;
+        document.getElementById('selected-product').innerText = productName;
+        document.getElementById('selected-price').innerText = price;
+        const checkoutSection = document.getElementById('checkout-form');
+        checkoutSection.style.display = 'block';
+        checkoutSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendToWhatsApp(event) {
+        event.preventDefault();
+        const name = document.getElementById('cust-name').value;
+        const phone = document.getElementById('cust-phone').value;
+        const address = document.getElementById('cust-address').value;
+        const method = document.getElementById('pay-method').value || 'নাই';
+        const txid = document.getElementById('cust-txid').value || 'নাই';
+        
+        const message = `*নতুন অর্ডার*\n\n*পণ্য:* ${currentProduct}\n*মূল্য:* ${currentPrice}\n\n*কাস্টমার:*\n- নাম: ${name}\n- মোবাইল: ${phone}\n- ঠিকানা: ${address}\n\n*পেমেন্ট:*\n- মাধ্যম: ${method}\n- TxID: ${txid}`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+    }
+</script>
+</body>
+</html>
